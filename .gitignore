@@ -1,13 +1,29 @@
+# Installed and built
 node_modules/
 dist/
+public/vendor/
+.wrangler/
+
+# Made by the tests
 test-results/
 playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+.playwright-cli/
+.playwright-mcp/
+
+# Secrets and personal settings
 .env*
+.dev.vars
 *.local
 *.pem
 *.key
-*.log
+
+# Notes, logs, editors and systems
 PLAN.md
-.wrangler/
-.dev.vars
-public/vendor/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
