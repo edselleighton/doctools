@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { readJpeg } from '../../src/files/pdf'
 import { download, sample, seed } from '../support/scan'
@@ -205,6 +205,8 @@ test('makes nothing twice while pages are being cleaned up in the background', a
   await button(page, 'Save or share').click()
   await option(page, 'Smaller file').check()
   await expect(dialog(page)).toContainText('PDF, 5 pages', { timeout: 40_000 })
+  await expect.poll(async () => (await count()).copies, { timeout: 40_000 }).toBe(5)
+  await page.waitForTimeout(1000)
   expect((await count()).copies).toBe(5)
 })
 

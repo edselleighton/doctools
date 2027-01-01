@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { explain } from '../../explain'
 import { finishPage, makePreviews, makeThumb, type Finish } from '../imaging/finish'
 import type { CleanPage } from '../imaging/messages'
-import { deletePage, markSeen, openPage, saveFinished, type SavedPage } from '../../store/documents'
+import { deletePage, markSeen, openPage, PageDeleted, saveFinished, type SavedPage } from '../../store/documents'
 import type { Tools } from '../tools'
 import { ResultScreen } from './ResultScreen'
 
@@ -104,7 +104,13 @@ export function PageStep({ tools, pageId, onMessage, onFailed, onBack, onAdjust,
       only={saved.count === 1}
       picture={saved.finished}
       previews={saved.previews}
-      make={(finish) => make(saved.photo, finish)}
+      make={(finish) =>
+        make(saved.photo, finish).catch(async (error: unknown) => {
+          // Safari takes the photo away at once when its page is deleted, which looks like another problem.
+          const found = await openPage(pageId).catch(() => null)
+          throw found === undefined ? new PageDeleted() : error
+        })
+      }
       onWork={(work) => tools.track(pageId, work)}
       onMessage={onMessage}
       onFailed={onFailed}

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 /**
  * Reads something from storage for a screen, and once more when changes that are still being
- * `saved` are done. It is also read again when `version` changes. The second result reads it again.
+ * `saved` are done. It is also read again when `version` changes. The second result reads it again, and is done once that is on the screen.
  */
 export function useStored<T>(read: () => Promise<T>, saved: Promise<unknown> | undefined, version: number, onProblem: (error: unknown) => void) {
   const [data, setData] = useState<T>()
@@ -12,7 +13,7 @@ export function useStored<T>(read: () => Promise<T>, saved: Promise<unknown> | u
     const mine = (turn.current += 1)
     try {
       const found = await read()
-      if (turn.current === mine) setData(found)
+      if (turn.current === mine) flushSync(() => setData(found))
     } catch (error) {
       if (turn.current === mine) onProblem(error)
     }

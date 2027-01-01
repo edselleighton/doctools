@@ -34,7 +34,7 @@ Both open at http://localhost:5180.
 Google Chrome installed. Stop `npm run preview` first: only one can run.
 
 `npm run test:e2e:webkit` tests it in WebKit, the closest match to Safari. Windows Smart App Control blocks that browser,
-so GitHub runs it after each push.
+so GitHub runs every test, in both browsers, after each push.
 
 ## How it is put together
 

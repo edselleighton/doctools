@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { download, inspect, sample, seed, upload } from '../support/scan'
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name })

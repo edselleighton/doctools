@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { look, save, unzip, watchErrors } from '../support/files'
 import { japanese, makeTestPdf, plainPages } from '../support/pdf'
 

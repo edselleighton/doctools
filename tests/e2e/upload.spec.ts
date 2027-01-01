@@ -1,5 +1,5 @@
 import { crc32, deflateSync } from 'node:zlib'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, privateTest, test, type Page } from '../support/test'
 import { download, expectNear, handle, handlePositions, inspect, sample, sampleCorners, upload } from '../support/scan'
 
 const cleanUp = (page: Page) => page.getByRole('button', { name: 'Clean up page' })
@@ -369,4 +369,11 @@ test('turns away photos that are too big for a phone to open', async ({ page }) 
   await expect(page.getByRole('status')).toContainText('This file is too big')
   await upload(page, sample)
   await expect(page.getByRole('status')).toContainText('Page found')
+})
+
+privateTest('explains that Safari keeps no pictures in a private window', async ({ page, browserName }) => {
+  privateTest.skip(browserName !== 'webkit', 'Other browsers can')
+  await page.goto('/#scan')
+  await upload(page, sample)
+  await expect(page.getByRole('status')).toContainText('open DocTools in a normal one')
 })

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { paint, save, watchErrors } from '../support/files'
 import { sample } from '../support/scan'
 

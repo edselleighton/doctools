@@ -42,6 +42,8 @@ function explain(error: unknown): Error {
   const name = error instanceof DOMException || error instanceof Error ? error.name : ''
   if (name === 'QuotaExceededError') return new Error('Storage is full, so this was not saved. Free some space and try again.')
   if (name === 'VersionError') return new Error('DocTools was updated. Reload the page.')
+  // What Safari says when asked to keep a picture in a private window.
+  if (name === 'UnknownError' && /blob/i.test((error as Error).message)) return new Error('This browser cannot keep pictures here. If this is a private window, open DocTools in a normal one.')
   if (error instanceof Error) return error
   return new Error('This browser could not open its storage.')
 }
@@ -54,6 +56,8 @@ export async function transact<T>(mode: IDBTransactionMode, work: (tx: IDBTransa
     const saved = new Promise<void>((resolve, reject) => {
       tx!.oncomplete = () => resolve()
       tx!.onabort = () => reject(tx!.error ?? new Error('Saving was interrupted.'))
+      // A failed request ends the transaction too, but Safari does not always go on to say so.
+      tx!.onerror = ({ target }) => reject((target as IDBRequest).error)
     })
     saved.catch(() => {}) // Reported below, unless `work` fails first.
     const result = await work(tx)

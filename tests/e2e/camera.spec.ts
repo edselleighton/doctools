@@ -1,7 +1,7 @@
 import { copyFileSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { expectNear, handlePositions, inspect, sampleCorners, samplePath } from '../support/scan'
 
 // Chromium can play a file as its camera, and a single JPEG is a valid MJPEG video.
@@ -100,7 +100,8 @@ test('takes a single photo and goes straight to its corners, and remembers that 
   await page.setViewportSize({ width: 360, height: 640 })
   for (const name of ['Single', 'Batch']) await expect(page.getByRole('radio', { name })).toBeInViewport({ ratio: 1 })
   const [shutter, mode] = [(await page.getByRole('button', { name: 'Take photo' }).boundingBox())!, (await page.locator('.mode').boundingBox())!]
-  expect(shutter.x + shutter.width / 2).toBeCloseTo(180, 0)
+  // In the middle, give or take: the wide letters of Linux push it aside a little.
+  expect(Math.abs(shutter.x + shutter.width / 2 - 180)).toBeLessThan(10)
   expect(mode.x + mode.width).toBeLessThan(shutter.x)
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/s6-mode.png` })
   await expect(status(page)).toContainText('Page found', { timeout: 10_000 })

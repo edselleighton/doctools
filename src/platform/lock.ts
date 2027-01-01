@@ -47,7 +47,8 @@ export function holdOneTab(onChange: (mine: boolean) => void) {
         // Another tab took over. Wait for it to close.
         if (!stopped && !waiting.signal.aborted) {
           onChange(false)
-          request(false)
+          // Not at once: Safari also refuses while the page is being closed, and would go round for ever.
+          setTimeout(() => stopped || current !== waiting || request(false))
         }
       })
   }

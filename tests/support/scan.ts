@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { expect, type Locator, type Page } from '@playwright/test'
+import { downloadName } from './files'
 
 export const samplePath = fileURLToPath(new URL('../fixtures/page.jpg', import.meta.url))
 export const sample = readFileSync(samplePath)
@@ -95,5 +96,5 @@ export async function seed(page: Page, scans: Record<string, number[]>) {
 /** Taps Save in the open dialog, and returns the file. */
 export async function download(page: Page) {
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Save' }).click()])
-  return { name: file.suggestedFilename(), content: readFileSync(await file.path()) }
+  return { name: downloadName(file), content: readFileSync(await file.path()) }
 }

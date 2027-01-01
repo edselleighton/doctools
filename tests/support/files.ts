@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { inflateRawSync } from 'node:zlib'
-import type { Page } from '@playwright/test'
+import type { Download, Page } from '@playwright/test'
+
+/** The name of a download. WebKit on Linux puts underscores in place of spaces, which Safari does not. */
+export const downloadName = (download: Download) => download.suggestedFilename().replaceAll('_', ' ')
 
 /** Presses Save, and gives back the file. */
 export async function save(page: Page): Promise<{ name: string; bytes: Buffer }> {
   const coming = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Save', exact: true }).click()
   const download = await coming
-  return { name: download.suggestedFilename(), bytes: readFileSync(await download.path()) }
+  return { name: downloadName(download), bytes: readFileSync(await download.path()) }
 }
 
 /** The files in a zip, by name. */

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '../support/test'
 import { handle, handlePositions, inspect, sample, upload } from '../support/scan'
 
 const cleanUp = (page: Page) => page.getByRole('button', { name: 'Clean up page' })
@@ -76,6 +76,8 @@ test('keeps a photo that was not finished, with the outline it was given', async
 })
 
 test('goes back one screen at a time, and changes nothing by it', async ({ page }) => {
+  // A camera that takes its time. Without one, the app goes back by itself.
+  await page.evaluate(() => Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: () => new Promise(() => {}) } }))
   await scanSample(page)
   const before = await inspect(scan(page))
   await page.getByRole('button', { name: 'Adjust corners' }).click()
