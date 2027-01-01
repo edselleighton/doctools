@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+*.local
+*.pem
+*.key
+*.log
+PLAN.md
+.wrangler/
+.dev.vars
+public/vendor/

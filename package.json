@@ -1,0 +1,38 @@
+{
+  "name": "doctools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "vendor": "node scripts/prepare-vendor.mjs",
+    "predev": "npm run vendor",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "npm run vendor",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test --project=android --project=iphone-size --project=windows",
+    "test:e2e:webkit": "npm run build && playwright test --project=iphone-webkit"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@techstark/opencv-js": "^4.12.0-release.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

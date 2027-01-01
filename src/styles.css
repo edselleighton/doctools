@@ -1,0 +1,768 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fafafa, #141515);
+  --surface: light-dark(#fff, #1c1e1e);
+  --control: light-dark(#7d8582, #78807e);
+  --accent: light-dark(#12664f, #5cc4a0);
+  --on-accent: light-dark(#fff, #0b1a14);
+  --text: light-dark(#1a1c1c, #ededec);
+  --muted: light-dark(#5f6664, #a2a8a6);
+  --line: light-dark(#e2e5e4, #323635);
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Everything but the scanner, which has styles of its own. */
+.shell {
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  .icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    min-height: 64px;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+  }
+
+  &.narrow {
+    max-width: 40rem;
+  }
+
+  h1 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .theme {
+    display: grid;
+  }
+
+  .theme > * {
+    grid-area: 1 / 1;
+    place-self: center;
+  }
+
+  .theme .icon {
+    pointer-events: none;
+  }
+
+  /* Only the icon shows. The select under it takes the press and opens the list. */
+  .theme select {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .theme option {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  /* Home */
+
+  &.home {
+    display: grid;
+    gap: 2rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+  }
+
+  &.home > section {
+    min-width: 0;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .fold summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+    min-height: 56px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .fold summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fold summary h2 {
+    margin: 0;
+  }
+
+  .fold summary span {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .fold summary .icon {
+    margin-left: auto;
+  }
+
+  .fold[open] summary .icon {
+    transform: rotate(180deg);
+  }
+
+  .fold section {
+    margin-top: 1.75rem;
+  }
+
+  h3 {
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .cards {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: center;
+    column-gap: 0.875rem;
+    height: 100%;
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .card:hover,
+  .fold summary:hover {
+    border-color: var(--accent);
+  }
+
+  .card strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card .icon {
+    grid-row: 1 / 3;
+    color: var(--muted);
+  }
+
+  .main-cards .icon {
+    color: var(--accent);
+  }
+
+  .about {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .main-cards .card {
+    padding: 1rem;
+  }
+
+  /* Column widths follow the text size, so large text gets fewer columns. */
+  .later-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  }
+
+  /* Phones: later tools show only their names, to keep the list short. */
+  @media (max-width: 639px) {
+
+    .later-cards .card {
+      padding: 0.5rem 0.75rem;
+      column-gap: 0.625rem;
+    }
+
+    .later-cards .icon {
+      grid-row: 1;
+    }
+
+    .later-cards .about {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .later-cards {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    }
+
+    .main-cards {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    }
+
+    .main-cards .card {
+      grid-template-columns: 1fr;
+      align-content: start;
+      row-gap: 0.25rem;
+      padding: 1.5rem;
+    }
+
+    .main-cards .icon {
+      grid-row: auto;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 1.25rem;
+    }
+
+    .main-cards strong {
+      font-size: 1.0625rem;
+    }
+  }
+
+  .recent {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 -1rem;
+    padding: 3px 1rem;
+    overflow-x: auto;
+  }
+
+  .recent a {
+    display: grid;
+    gap: 0.4rem;
+    width: 7.5rem;
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .paper {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 210 / 297;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    background: #fff;
+    color: #7d8582;
+  }
+
+  .paper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tools */
+
+  &.tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem 3rem;
+  }
+
+  .drop,
+  &.later,
+  .later {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .drop,
+  .opened {
+    border: 1px dashed var(--control);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .over {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+  }
+
+  /* The PDF that is open. */
+  .opened {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-style: solid;
+    border-color: var(--line);
+  }
+
+  .opened p {
+    flex: 1 1 10rem;
+    overflow-wrap: anywhere;
+  }
+
+  .opened .icon {
+    color: var(--accent);
+  }
+
+  .opened .plain .icon {
+    color: inherit;
+  }
+
+  .drop > .icon,
+  .later > .icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent);
+  }
+
+  button,
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .plain,
+  .secondary {
+    border-color: var(--control);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .quiet {
+    padding: 0 0.5rem;
+    border-color: transparent;
+    background: none;
+    color: var(--accent);
+  }
+
+  .wide {
+    width: 100%;
+  }
+
+  button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .back {
+    width: 48px;
+    margin-left: -0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  /* The buttons at the end of the header. */
+  .corner {
+    display: flex;
+    margin-left: auto;
+    margin-right: -0.75rem;
+  }
+
+  .corner .back {
+    margin: 0;
+  }
+
+  .more .icon {
+    stroke-width: 3;
+  }
+
+  /* Dropping files is for a mouse. Touch screens get just the button. */
+  @media (pointer: coarse) {
+    .drop-hint {
+      display: none;
+    }
+  }
+
+  /* Kept in the page while empty, so screen readers announce what appears in it. */
+  .note:empty {
+    margin-top: -1.25rem;
+  }
+
+  div > .note:empty {
+    margin-top: 0;
+  }
+
+  .result > .note:empty {
+    margin-top: -0.75rem;
+  }
+
+  .wide + .note:not(:empty) {
+    margin-top: 0.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  /* What was made, or is being made. */
+  .result {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .result h2 {
+    margin: 0;
+  }
+
+  .result h2:focus {
+    outline: none;
+  }
+
+  progress {
+    width: 100%;
+    height: 0.5rem;
+    accent-color: var(--accent);
+  }
+
+  .failure,
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .failure {
+    background: #ffd9a0;
+    color: #3b1d00;
+  }
+
+  .failure p,
+  .notice p {
+    flex: 1 1 14rem;
+  }
+
+  .failure ul {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .failure button {
+    border-color: currentColor;
+    background: none;
+    color: inherit;
+  }
+
+  .notice {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .notice strong {
+    display: block;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+
+  .heading h2 {
+    margin: 0;
+  }
+
+  .order {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .order li {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) repeat(3, 44px);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .order button {
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .thumb img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.25rem;
+    object-fit: contain;
+    background: var(--bg);
+  }
+
+  .ranges {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 1px solid var(--control);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit; /* Phones zoom in on fields with smaller text. */
+  }
+
+  dialog {
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .ask {
+    width: min(100% - 2rem, 24rem);
+    margin: auto;
+    padding: 1.25rem;
+  }
+
+  .ask h2 {
+    font-size: 1.125rem;
+  }
+
+  .ask ol {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+
+  .ask p + p {
+    margin-top: 0.5rem;
+  }
+
+  .ask .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+  }
+
+  /* Opens where its button is, at the top right. */
+  .menu {
+    margin: calc(env(safe-area-inset-top) + 0.5rem) calc(env(safe-area-inset-right) + 0.5rem) auto auto;
+    padding: 0.25rem;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+  }
+
+  .menu button {
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 12rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .choice,
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .choice label,
+  .pick label {
+    display: flex;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .choice input,
+  .pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pick span::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--control);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .pick input:checked + span::before {
+    content: '✓' / '';
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .choice span,
+  .pick span {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 2px solid var(--control);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  .pick span {
+    width: 72px;
+    height: 100px;
+    padding-top: 20px;
+    border-radius: 0.4rem;
+  }
+
+  input:checked + span {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
