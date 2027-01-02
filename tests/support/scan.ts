@@ -46,7 +46,12 @@ export function inspect(image: Locator) {
     canvas.width = img.naturalWidth
     canvas.height = img.naturalHeight
     const context = canvas.getContext('2d')!
-    context.drawImage(img, 0, 0)
+    // WebKit sometimes draws nothing at first. These pictures are never see-through.
+    for (let tries = 0; tries < 100; tries += 1) {
+      context.drawImage(img, 0, 0)
+      if (context.getImageData(12, 12, 1, 1).data[3] === 255) break
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    }
     const right = canvas.width - 12
     const bottom = canvas.height - 12
     const whiteness = [[12, 12], [right, 12], [12, bottom], [right, bottom]].map(
